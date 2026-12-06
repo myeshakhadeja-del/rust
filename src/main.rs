@@ -24,11 +24,12 @@ enum Category {
     Archives,
     Videos,
     Audio,
+    Code,
     Other,
 }
 
 impl Category {
-    const ALL: [Category; 9] = [
+    const ALL: [Category; 10] = [
         Category::Pdfs,
         Category::Images,
         Category::Documents,
@@ -37,6 +38,7 @@ impl Category {
         Category::Archives,
         Category::Videos,
         Category::Audio,
+        Category::Code,
         Category::Other,
     ];
 
@@ -51,6 +53,7 @@ impl Category {
             Category::Archives => "Archives",
             Category::Videos => "Videos",
             Category::Audio => "Audio",
+            Category::Code => "Code",
             Category::Other => "Other",
         }
     }
@@ -73,6 +76,10 @@ impl Category {
             | "3gp" => Category::Videos,
             "mp3" | "wav" | "flac" | "aac" | "ogg" | "oga" | "m4a" | "wma" | "opus" | "aiff"
             | "mid" | "midi" => Category::Audio,
+            "rs" | "py" | "js" | "mjs" | "cjs" | "ts" | "jsx" | "tsx" | "html" | "htm" | "css"
+            | "scss" | "json" | "xml" | "yaml" | "yml" | "toml" | "c" | "h" | "cpp" | "hpp"
+            | "cc" | "cs" | "java" | "kt" | "swift" | "go" | "rb" | "php" | "sh" | "bash"
+            | "ps1" | "bat" | "sql" | "lua" | "dart" => Category::Code,
             _ => Category::Other,
         }
     }
@@ -117,7 +124,8 @@ const USAGE: &str = "\
 Usage: rust-file-sorter [DIRECTORY] [--move]
 
 Sorts the files in DIRECTORY (default: current directory) into folders:
-  PDFs, Images, Documents, Spreadsheets, Presentations, Archives, Videos, Audio, Other
+  PDFs, Images, Documents, Spreadsheets, Presentations, Archives, Videos, Audio, Code,
+  Other
 
 Options:
   --move      Actually move the files (default is a dry-run preview)
@@ -369,6 +377,26 @@ mod tests {
         for (name, expected) in cases {
             assert_eq!(Category::from_path(Path::new(name)), expected, "{name}");
         }
+    }
+
+    #[test]
+    fn categorizes_code_files() {
+        let cases = [
+            ("main.rs", Category::Code),
+            ("script.PY", Category::Code),
+            ("index.html", Category::Code),
+            ("config.toml", Category::Code),
+            ("build.sh", Category::Code),
+            // Not code: these keep their existing categories.
+            ("notes.md", Category::Documents),
+            ("icon.svg", Category::Images),
+            ("data.csv", Category::Spreadsheets),
+            ("Makefile", Category::Other),
+        ];
+        for (name, expected) in cases {
+            assert_eq!(Category::from_path(Path::new(name)), expected, "{name}");
+        }
+        assert_eq!(Category::Code.folder_name(), "Code");
     }
 
     #[test]

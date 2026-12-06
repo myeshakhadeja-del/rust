@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>File Sorter</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="intro">
+      <h1>Sort a messy folder.</h1>
+      <p class="lede">
+        Preview every move first. Nothing changes until you choose Organize Files Now,
+        and a file that is already there is never overwritten.
+      </p>
+      <div class="actions">
+        <button id="choose" class="btn btn-solid" type="button">Choose Folder</button>
+        <button id="demo" class="btn btn-outline" type="button">Load Demo Folder</button>
+      </div>
+      <p id="support-note" class="note" hidden>
+        This browser can't open local folders. Use Chrome or Edge on a computer to sort
+        real files, or load the demo folder to see how sorting works.
+      </p>
+    </header>
+
+    <p id="notice" class="notice" role="alert" hidden></p>
+
+    <section id="workspace" class="workspace" aria-labelledby="folder-name" hidden>
+      <div class="plan-bar">
+        <div class="plan-info">
+          <div class="plan-title">
+            <h2 id="folder-name"></h2>
+            <span id="stage" class="stage"></span>
+          </div>
+          <p id="plan-summary" class="plan-summary"></p>
+        </div>
+        <div class="plan-actions">
+          <button id="rescan" class="btn btn-outline" type="button">Rescan</button>
+          <button id="organize" class="btn btn-accent" type="button">Organize Files Now</button>
+        </div>
+      </div>
+
+      <div id="progress" class="progress" hidden>
+        <progress id="progress-bar" value="0" max="1" aria-labelledby="progress-text"></progress>
+        <p id="progress-text" aria-live="polite"></p>
+      </div>
+
+      <div id="result" class="result" role="status" hidden></div>
+
+      <div id="cards" class="cards"></div>
+    </section>
+
+    <footer class="foot">
+      Everything runs in this tab. No file leaves your device.
+    </footer>
+  </main>
+
+  <dialog id="confirm" class="confirm" aria-labelledby="confirm-title">
+    <h2 id="confirm-title"></h2>
+    <p id="confirm-body"></p>
+    <div class="confirm-actions">
+      <button id="confirm-cancel" class="btn btn-outline" type="button">Cancel</button>
+      <button id="confirm-ok" class="btn btn-accent" type="button">Organize Files Now</button>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
