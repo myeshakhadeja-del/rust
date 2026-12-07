@@ -1,0 +1,7 @@
+# Vercel hosts only the static browser app in web/.
+# Keep the Rust CLI out of the deployment so Vercel does not try to run it
+# as a server function (it is a command-line tool, not a web server).
+Cargo.toml
+Cargo.lock
+src
+target

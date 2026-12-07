@@ -56,6 +56,11 @@ To put it online, upload the contents of `web/` to any static host (GitHub Pages
 Netlify, Cloudflare Pages, an S3 bucket). The host must serve it over HTTPS, because
 browsers only allow folder access on secure pages.
 
+**Vercel:** import the repository as it is. `vercel.json` tells Vercel to skip the build
+and serve `web/`, and `.vercelignore` keeps the Rust CLI out of the deployment. Without
+those two files Vercel tries to run the CLI as a server function and every page
+returns `500 FUNCTION_INVOCATION_FAILED`.
+
 ### Use it
 
 1. **Choose Folder** and pick the folder to sort. The app asks for read access only at
